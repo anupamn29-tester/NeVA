@@ -19,7 +19,8 @@ class Neva {
     }
 }
 //let neva=new Neva('Bihar Assembly','Lt Gen Syed Ata Hasnain (Retd.) ','SAMRAT CHOUDHARY','Dr. Prem Kumar','Narendra Narayan Yadav','Tejashwi Prasad Yadav','Shri Sanjay Kumar Singh');
-let neva=new Neva('Delhi Assembly','Shri Taranjit Singh Sandhu','Rekha Gupta','Vijender Gupta','Mohan Singh Bisht','Atishi','Dr Yumnam Arun Kumar');
+//let neva=new Neva('Delhi Assembly','Shri Taranjit Singh Sandhu','Rekha Gupta','Vijender Gupta','Mohan Singh Bisht','Atishi','Dr Yumnam Arun Kumar');
+let neva=new Neva('Uttar Pradesh','Smt. Anandiben Patel','Yogi Adityanath','Satish Mahana',"",'Mata Prasad Pandey','Shri Pradeep Kumar Dubey');
 
 import {test,expect} from '@playwright/test';
 
@@ -44,13 +45,13 @@ test('National e-Vidhan Application - Digital Legislators Title Verification',as
     await expect(page).toHaveTitle('National e-Vidhan Application - Digital Legislators ', { timeout: 30000 })
 })
 
-test('Delhi LA Verification',async({page})=>{
+test('Uttar Pradesh LA Verification',async({page})=>{
     await page.locator('#loader-wrapper').waitFor({ state: 'hidden' })
-    const delhi=page.getByRole('link', { name: neva.state });
-    await expect(delhi).toBeVisible()
-    await delhi.click({ noWaitAfter: true })
+    const up=page.getByRole('link', { name: neva.state });
+    await expect(up).toBeVisible()
+    await up.click({ noWaitAfter: true })
 
-    const head=page.getByText('Delhi Legislative Assembly ',{exact:true})
+    const head=page.getByText('Uttar Pradesh Legislative Assembly ',{exact:true})
     await expect(head).toBeVisible({ timeout: 30000 })
     
     const chooselang=page.getByRole('link',{name:'English'})
@@ -60,16 +61,25 @@ test('Delhi LA Verification',async({page})=>{
     }
     
     
-    const governor = page.getByRole('link', { name: /Hon'ble Governor / })
-    //await expect(governor).toBeVisible({ timeout: 30000 })
+    const governor = page.locator('a[href*="GovDetails"]')
+    await expect(governor).toBeVisible({ timeout: 30000 })
     if(await governor.isVisible()){
         await governor.click({ noWaitAfter: true })
         await page.waitForLoadState('load', { timeout: 30000 })
         await page.getByAltText(neva.governor_name).click();
         await page.goBack({ waitUntil: 'commit', timeout: 15000 });
-    }else{
-        console.log('Governor link is not visible');
     }
+
+    //const governor = page.getByRole('link', { name: /Hon'ble Governor / })
+    //await expect(governor).toBeVisible({ timeout: 30000 })
+    // if(await governor.isVisible()){
+    //     await governor.click({ noWaitAfter: true })
+    //     await page.waitForLoadState('load', { timeout: 30000 })
+    //     await page.getByAltText(neva.governor_name).click();
+    //     await page.goBack({ waitUntil: 'commit', timeout: 15000 });
+    // }else{
+    //     console.log('Governor link is not visible');
+    // }
 
     const Chief_Minister = page.getByRole('link', { name: /Hon'ble Chief Minister/ })
     //await expect(Chief_Minister).toBeVisible({ timeout: 30000 })
@@ -115,7 +125,9 @@ test('Delhi LA Verification',async({page})=>{
         console.log('Leader of Opposition link is not visible');
     }
 
-    const Secretary = page.getByRole('link', { name: /Secretary/ })
+    const Secretary = page.locator('a[href*="SecDetails"]')
+    await expect(Secretary).toBeVisible({ timeout: 30000 })
+    //const Secretary = page.getByRole('link', { name: /Secretary/ })
     //await expect(Secretary).toBeVisible({ timeout: 30000 })
     if(await Secretary.isVisible()){
         await Secretary.click({ noWaitAfter: true })
