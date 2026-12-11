@@ -9,19 +9,19 @@ test.beforeEach(async ({ page }) => {
     await page.goto('https://neva.gov.in/',{ waitUntil: 'load', timeout: 150000 });
 });
 
-test('Uttar Pradesh LA Verification', async ({ page }) => {
+test('Delhi LA Verification', async ({ page }) => {
     test.setTimeout(90000);
 
     await page.locator('#loader-wrapper').waitFor({ state: 'hidden' });
 
     const stateLink = page.getByRole('link', {
-        name: /^Uttar Pradesh Assembly/
+        name: /^Delhi Assembly/
     });
     await expect(stateLink).toBeVisible();
     await stateLink.click();
 
     await expect(
-        page.getByText('Uttar Pradesh Legislative Assembly', { exact: true })
+        page.getByText('Delhi Legislative Assembly', { exact: true })
     ).toBeVisible({ timeout: 30000 });
 
     const englishLink = page.getByRole('link', { name: 'English', exact: true });
@@ -102,8 +102,95 @@ test('Uttar Pradesh LA Verification', async ({ page }) => {
         exact: true
     });
     await expect(LOBHeading).toBeVisible();
+    
     const Business_list = page.getByRole('heading', {
         name: /No Records Founds./i
     });
-    await expect(Business_list).toBeVisible();
+
+    if( await Business_list.isVisible()) {
+        await expect(Business_list).toHaveText(/No Records Founds./i);
+    }else {
+
+        await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+
+        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
+
+        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+
+        const rows = page.locator('#DataTables_Table_0 tbody tr');
+
+        const tableData = [];
+
+        for (let i = 0; i < await rows.count(); i++) {
+
+        const cells = await rows.nth(i).locator('td').allTextContents();
+
+        const rowObject: Record<string, string> = {};
+
+        for (let j = 0; j < headers.length; j++) {
+            rowObject[headers[j].trim()] = cells[j]?.trim() || '';
+        }
+
+        tableData.push(rowObject);
+    }
+
+        console.log(JSON.stringify(tableData, null, 2));
+    }
+
+
+    const starredQuestion = page.locator('.sidebar').getByRole('link', {
+    name: 'Starred Question',
+    exact: true
+    });
+
+    await starredQuestion.click();
+
+    const heading = page.locator('#heading');
+    await expect(heading).toHaveText('Starred Question');
+
+    const Starred_Question_list = page.getByRole('heading', {
+        name: /No Records Founds./i
+    });
+
+    if( await Starred_Question_list.isVisible()) {
+        await expect(Starred_Question_list).toHaveText(/No Records Founds./i);
+    }else {
+         await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+
+        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
+
+        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+
+        const rows = page.locator('#DataTables_Table_0 tbody tr');
+
+        const tableData = [];
+
+        for (let i = 0; i < await rows.count(); i++) {
+
+        const cells = await rows.nth(i).locator('td').allTextContents();
+
+        const rowObject: Record<string, string> = {};
+
+        for (let j = 0; j < headers.length; j++) {
+            rowObject[headers[j].trim()] = cells[j]?.trim() || '';
+        }
+
+        tableData.push(rowObject);
+    }
+
+        console.log(JSON.stringify(tableData, null, 2));
+    }
+
+    
+
+
+
+
+
+
+
+
+
+
+
 });
