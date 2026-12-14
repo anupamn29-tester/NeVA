@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 test.use({
-    launchOptions: { args: ['--start-maximized'] }
+    launchOptions: { args: ['--start-maximized'] },
+    viewport: null
 });
 
 test.beforeEach(async ({ page }) => {
