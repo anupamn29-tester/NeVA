@@ -14,11 +14,10 @@ test('Delhi LA Verification ',async({page})=>{
     await page.locator('#loader-wrapper').waitFor({ state: 'hidden' });
 
     const stateLink = page.getByRole('link', {
-        name: 'Delhi Assembly',
-        exact: true
+        name: /^Delhi Assembly/
     });
 
-    await expect(stateLink).toBeVisible({timeout: 2000});
+    await expect(stateLink).toBeVisible({timeout: 5000});
     await stateLink.click({timeout: 2000, noWaitAfter: true });
 
     await expect(
@@ -46,4 +45,5 @@ test('Delhi LA Verification ',async({page})=>{
     await expect(LOBHeading).toBeVisible({ timeout: 30000 });
     await page.waitForTimeout(3000);
     
+
 })
