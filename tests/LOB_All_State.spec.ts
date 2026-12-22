@@ -338,7 +338,7 @@ test('Rajasthan LA Verification ',async({page})=>{
                 console.log(' ');
             }
     }
-    await page.waitForTimeout(3000);
+    await page.waitForTimeout(5000);
 
     //------------------Passed Bills------------------------------------------//
     
@@ -379,7 +379,7 @@ test('Rajasthan LA Verification ',async({page})=>{
     await Passed_label.nth(1).click()
     const Passed_Session=page.locator('[role="treeitem"]')
     //console.log(await list_Session.allInnerTexts())
-    await page.waitForTimeout(2000)
+    //await page.waitForTimeout(2000)
     for(let i=0;i<await Passed_Session.count();i++){
         const list_count=Passed_Session.nth(i)
         const list_text=await list_count.innerText()
@@ -564,7 +564,7 @@ test('Rajasthan LA Verification ',async({page})=>{
     await Laid_label.nth(2).click()
     const Laid_Date=page.locator('[role="treeitem"]')
     //console.log(await list_Date.allInnerTexts())
-    await page.waitForTimeout(2000)
+    //await page.waitForTimeout(2000)
     for(let i=0;i<await Laid_Date.count();i++){
         const list_count=Laid_Date.nth(i)
         const list_text=await list_count.innerText()
