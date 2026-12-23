@@ -33,10 +33,10 @@ test('Delhi LA Verification', async ({ page }) => {
     const homeLink = navbar.getByRole('link', { name: 'Home', exact: true });
     const todayLink = navbar.getByRole('link', { name: 'Today', exact: true });
 
-    await expect(homeLink).toBeVisible({timeout: 10000});
+    await expect(homeLink).toBeVisible({timeout: 2000});
     await homeLink.click({timeout: 2000, noWaitAfter: true });
 
-    await expect(todayLink).toBeVisible({timeout: 10000});
+    await expect(todayLink).toBeVisible({timeout: 2000});
     await todayLink.click({timeout: 2000, noWaitAfter: true });
 
 
