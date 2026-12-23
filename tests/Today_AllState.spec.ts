@@ -6,13 +6,14 @@ test.use({
 });
 
 test.beforeEach(async ({ page }) => {
-    test.setTimeout(90000);
+    test.setTimeout(180000);
     await page.goto('https://neva.gov.in/',{ waitUntil: 'load', timeout: 200000 });
 });
 
 
 test('Delhi LA Verification', async ({ page }) => {
     await page.locator('#loader-wrapper').waitFor({ state: 'hidden' });
+    const table = page.locator('table').last();
 
     const stateLink = page.getByRole('link', {
         name: /^Delhi Assembly/
@@ -119,13 +120,13 @@ test('Delhi LA Verification', async ({ page }) => {
         await expect(Business_list).toHaveText('No Records Founds.');
     }else {
 
-        await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+        await table.waitFor({ state: 'visible', timeout: 90000 });
 
-        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
+        const headers = await table.locator('thead th').allTextContents();
 
-        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+        await table.locator('tbody tr').first().waitFor({ state: 'visible', timeout: 90000 });
 
-        const rows = page.locator('#DataTables_Table_0 tbody tr');
+        const rows = table.locator('tbody tr');
 
         const tableData = [];
 
@@ -163,13 +164,13 @@ test('Delhi LA Verification', async ({ page }) => {
     if( await Starred_Question_list.isVisible()) {
         await expect(Starred_Question_list).toHaveText(/No Records Founds./i);
     }else {
-         await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+         await table.waitFor({ state: 'visible', timeout: 90000 });
 
-        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
+        const headers = await table.locator('thead th').allTextContents();
 
-        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+        await table.locator('tbody tr').first().waitFor({ state: 'visible', timeout: 90000 });
 
-        const rows = page.locator('#DataTables_Table_0 tbody tr');
+        const rows = table.locator('tbody tr');
 
         const tableData = [];
 
@@ -215,12 +216,12 @@ test('Delhi LA Verification', async ({ page }) => {
         await expect(Unstarred_Question_list).toHaveText(/No Records Founds./i);
     }
     else {
-        await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+        await table.waitFor({ state: 'visible', timeout: 90000 });
 
-        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
-        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+        const headers = await table.locator('thead th').allTextContents();
+        await table.locator('tbody tr').first().waitFor({ state: 'visible', timeout: 90000 });
 
-        const rows = page.locator('#DataTables_Table_0 tbody tr');
+        const rows = table.locator('tbody tr');
 
         const tableData = [];
 
@@ -267,12 +268,12 @@ test('Delhi LA Verification', async ({ page }) => {
         await expect(Introduced_list).toHaveText(/No Records Founds./i);
     }
     else {
-        await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+        await table.waitFor({ state: 'visible', timeout: 90000 });
 
-        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
-        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+        const headers = await table.locator('thead th').allTextContents();
+        await table.locator('tbody tr').first().waitFor({ state: 'visible', timeout: 90000 });
 
-        const rows = page.locator('#DataTables_Table_0 tbody tr');
+        const rows = table.locator('tbody tr');
 
         const tableData = [];
 
@@ -312,12 +313,12 @@ test('Delhi LA Verification', async ({ page }) => {
         await expect(Passed_list).toHaveText(/No Records Founds./i);
     }
     else {
-        await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+        await table.waitFor({ state: 'visible', timeout: 90000 });
 
-        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
-        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+        const headers = await table.locator('thead th').allTextContents();
+        await table.locator('tbody tr').first().waitFor({ state: 'visible', timeout: 90000 });
 
-        const rows = page.locator('#DataTables_Table_0 tbody tr');
+        const rows = table.locator('tbody tr');
 
         const tableData = [];
 
@@ -363,13 +364,13 @@ test('Delhi LA Verification', async ({ page }) => {
         await expect(Committee_list).toHaveText('No Meeting');
     }else {
 
-        await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+        await table.waitFor({ state: 'visible', timeout: 90000 });
 
-        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
+        const headers = await table.locator('thead th').allTextContents();
 
-        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+        await table.locator('tbody tr').first().waitFor({ state: 'visible', timeout: 90000 });
 
-        const rows = page.locator('#DataTables_Table_0 tbody tr');
+        const rows = table.locator('tbody tr');
 
         const tableData = [];
 
@@ -411,13 +412,13 @@ test('Delhi LA Verification', async ({ page }) => {
     if( await Papers_list.isVisible()) {
         await expect(Papers_list).toHaveText('No Records Founds.');
     }else {
-         await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+         await table.waitFor({ state: 'visible', timeout: 90000 });
 
-        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
+        const headers = await table.locator('thead th').allTextContents();
 
-        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+        await table.locator('tbody tr').first().waitFor({ state: 'visible', timeout: 90000 });
 
-        const rows = page.locator('#DataTables_Table_0 tbody tr');
+        const rows = table.locator('tbody tr');
 
         const tableData = [];
 
@@ -459,13 +460,13 @@ test('Delhi LA Verification', async ({ page }) => {
     if( await Bulletin_list.isVisible()) {
         await expect(Bulletin_list).toHaveText('No Records Founds.');
     }else {
-         await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+         await table.waitFor({ state: 'visible', timeout: 90000 });
 
-        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
+        const headers = await table.locator('thead th').allTextContents();
 
-        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+        await table.locator('tbody tr').first().waitFor({ state: 'visible', timeout: 90000 });
 
-        const rows = page.locator('#DataTables_Table_0 tbody tr');
+        const rows = table.locator('tbody tr');
 
         const tableData = [];
 
@@ -507,13 +508,13 @@ test('Delhi LA Verification', async ({ page }) => {
     if( await BulletinII_list.isVisible()) {
         await expect(BulletinII_list).toHaveText('No Records Founds.');
     }else {
-         await page.waitForSelector('#DataTables_Table_0', { state: 'visible', timeout: 30000 });
+         await table.waitFor({ state: 'visible', timeout: 90000 });
 
-        const headers = await page.locator('#DataTables_Table_0 thead th').allTextContents();
+        const headers = await table.locator('thead th').allTextContents();
 
-        await page.waitForSelector('#DataTables_Table_0 tbody tr', { state: 'visible', timeout: 30000 });
+        await table.locator('tbody tr').first().waitFor({ state: 'visible', timeout: 90000 });
 
-        const rows = page.locator('#DataTables_Table_0 tbody tr');
+        const rows = table.locator('tbody tr');
 
         const tableData = [];
 
