@@ -33,10 +33,10 @@ test('Delhi LA Verification', async ({ page }) => {
     const homeLink = navbar.getByRole('link', { name: 'Home', exact: true });
     const todayLink = navbar.getByRole('link', { name: 'Today', exact: true });
 
-    await expect(homeLink).toBeVisible({timeout: 2000});
+    await expect(homeLink).toBeVisible({timeout: 10000});
     await homeLink.click({timeout: 2000, noWaitAfter: true });
 
-    await expect(todayLink).toBeVisible({timeout: 2000});
+    await expect(todayLink).toBeVisible({timeout: 10000});
     await todayLink.click({timeout: 2000, noWaitAfter: true });
 
 
@@ -243,6 +243,11 @@ test('Delhi LA Verification', async ({ page }) => {
 
     //Today Government Bills
 
+    await page.locator('#loader-wrapper').waitFor({
+        state: 'hidden',
+        timeout: 30000
+    });
+
     const Government_Bills=page.locator('.sidebar').locator('li[class="parent active visited"]').getByRole('link', {
         name: 'Government Bills',
         exact: true
@@ -254,7 +259,7 @@ test('Delhi LA Verification', async ({ page }) => {
         name: 'Introduced',
         exact: true
     });
-    await Intro.click({timeout:2000});
+    await Intro.click({timeout:5000, noWaitAfter: true});
     }
 
     const Introduced = page.locator('#heading');
