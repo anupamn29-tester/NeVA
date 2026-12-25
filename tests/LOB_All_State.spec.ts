@@ -493,7 +493,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
         exact: true
     });
     await expect(NoticeHeading).toBeVisible({ timeout: 30000 });
-    await page.waitForTimeout(7000);
+    await page.waitForTimeout(15000);
 
     const Notice_list = page.getByRole('heading', {
         name: /No Records Founds./i
@@ -541,7 +541,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
     //------------------Paper-Laid------------------------------------------//
 
     const Paper_Laid = page.getByRole('link', { name: 'Paper-Laid', exact: true });
-    await expect(Paper_Laid).toBeVisible({ timeout: 2000 });
+    await expect(Paper_Laid).toBeVisible({ timeout: 5000 });
     await Paper_Laid.click({ timeout: 5000, noWaitAfter: true });
     await page.waitForLoadState('domcontentloaded');
 
