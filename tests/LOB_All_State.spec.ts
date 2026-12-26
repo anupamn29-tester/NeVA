@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import fs from 'fs';
 
 test.use({
     launchOptions: { args: ['--start-maximized'] },
@@ -11,6 +12,32 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('Rajasthan LA Verification ', async ({ page }) => {
+
+    const filepath='./tests/List_of_Business.txt'
+    const pdfFilepath='./tests/List_of_Business_PDF.txt'
+    const introducedBillsFilepath='./tests/Introduced_Bills.txt'
+    const passedBillsFilepath='./tests/Passed_Bills.txt'
+    const noticeFilepath='./tests/Notice_txt.txt'
+    const paperLaidFilepath='./tests/Paper_Laid.txt'
+    if(fs.existsSync(filepath)){
+        fs.unlinkSync(filepath);
+    }
+    if(fs.existsSync(pdfFilepath)){
+        fs.unlinkSync(pdfFilepath);
+    }
+    if(fs.existsSync(introducedBillsFilepath)){
+        fs.unlinkSync(introducedBillsFilepath);
+    }
+    if(fs.existsSync(passedBillsFilepath)){
+        fs.unlinkSync(passedBillsFilepath);
+    }
+    if(fs.existsSync(noticeFilepath)){
+        fs.unlinkSync(noticeFilepath);
+    }
+    if(fs.existsSync(paperLaidFilepath)){
+        fs.unlinkSync(paperLaidFilepath);
+    }
+
     await page.locator('#loader-wrapper').waitFor({ state: 'hidden' });
 
     const stateLink = page.getByRole('link', {
@@ -143,7 +170,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
                 tableData.push(rowObject);
             }
             console.log(JSON.stringify(tableData, null, 2));
-
+            fs.appendFileSync(filepath, `${JSON.stringify(tableData, null, 2)}\n`)
             break;
 
         }
@@ -232,6 +259,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
                 tableData.push(rowObject);
             }
             console.log(JSON.stringify(tableData, null, 2));
+            fs.appendFileSync(pdfFilepath, `${JSON.stringify(tableData, null, 2)}\n`)
             break;
         }
         else {
@@ -356,6 +384,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
                     tableData.push(rowObject);
                 }
                 console.log(JSON.stringify(tableData, null, 2));
+                fs.appendFileSync(introducedBillsFilepath, `${JSON.stringify(tableData, null, 2)}\n`)
                 break;
             }
         }
@@ -472,6 +501,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
                     tableData.push(rowObject);
                 }
                 console.log(JSON.stringify(tableData, null, 2));
+                fs.appendFileSync(passedBillsFilepath, `${JSON.stringify(tableData, null, 2)}\n`)
                 break;
             }
         }
@@ -534,6 +564,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
         }
 
         console.log(JSON.stringify(tableData, null, 2));
+        fs.appendFileSync(noticeFilepath, `${JSON.stringify(tableData, null, 2)}\n`)
     }
 
     await page.waitForLoadState('domcontentloaded');
@@ -644,6 +675,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
                 }
 
                 console.log(JSON.stringify(tableData, null, 2));
+                fs.appendFileSync(paperLaidFilepath, `${JSON.stringify(tableData, null, 2)}\n`)
 
                 break;
             }
