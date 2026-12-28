@@ -64,7 +64,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
     await LOB_Business.click({ timeout: 2000, noWaitAfter: true });
     await page.waitForLoadState('domcontentloaded');
 
-
+/*
     //------------------List of Business------------------------------------------//
 
     const LOBpage = page.getByRole('link', { name: 'List of Business', exact: true });
@@ -684,6 +684,99 @@ test('Rajasthan LA Verification ', async ({ page }) => {
             console.log(' *************');
         }
     }
+
+    */
+
+    //------------------Committee Reports------------------------------------------//
+
+    const Committee_Reports = page.getByRole('link', { name: 'Committee Reports', exact: true });
+    await expect(Committee_Reports).toBeVisible({ timeout: 5000 });
+    await Committee_Reports.click({ timeout: 5000, noWaitAfter: true });
+    await page.waitForLoadState('domcontentloaded');
+
+    //----Select Year----// 
+
+    const Year = page.locator('.select2-selection__arrow')
+    await expect(Year.first()).toBeVisible({ timeout: 5000 })
+    await Year.first().click({ timeout: 5000, noWaitAfter: true })
+    await page.waitForLoadState('domcontentloaded');
+    
+    const Year_list = page.locator('[role="treeitem"]')
+    await page.waitForTimeout(2000)
+    for (let i = 0; i < await Year_list.count(); i++) {
+        const list_count = Year_list.nth(i)
+        const list_text = await list_count.innerText({ timeout: 5000 })
+        if (list_count.first().visible()) {
+            console.log(`------------------------${list_text}------------------------`)
+            await list_count.click({ timeout: 5000, noWaitAfter: true })
+            await page.waitForLoadState('domcontentloaded');
+            break;
+        } else {
+            console.log(' ')
+        }
+    }
+
+    //----Select Category----// 
+
+    const Category = page.locator('.select2-selection__arrow')
+    await expect(Category.first()).toBeVisible({ timeout: 5000 })
+    await Category.nth(1).click({ timeout: 5000, noWaitAfter: true })
+    await page.waitForLoadState('domcontentloaded');
+    
+    const Category_list = page.locator('[role="treeitem"]')
+    await page.waitForTimeout(2000)
+    for (let i = 0; i < await Category_list.count(); i++) {
+        const list_count = Category_list.nth(i)
+        const list_text = await list_count.innerText({ timeout: 5000 })
+        if (list_count.first().visible()) {
+            console.log(`------------------------${list_text}------------------------`)
+            await list_count.click({ timeout: 5000, noWaitAfter: true })
+            await page.waitForLoadState('domcontentloaded');
+            break;
+        } else {
+            console.log(' ')
+        }
+    }
+
+    //----Select Committee Type----//
+
+    const Committee_Type = page.locator('.select2-selection__arrow')
+    await expect(Committee_Type.first()).toBeVisible({ timeout: 5000 })
+    await Committee_Type.nth(2).click({ timeout: 5000, noWaitAfter: true })
+    await page.waitForLoadState('domcontentloaded');
+    
+    const Type_Committee= page.locator('[role="treeitem"]')
+    console.log(await Type_Committee.allInnerTexts())
+    await page.waitForTimeout(2000)
+    for (let i = 0; i < await Type_Committee.count(); i++) {
+        const list_count = Type_Committee.nth(i)
+        const list_text = await list_count.innerText({ timeout: 5000 })
+        
+        if (i === 1) {
+            console.log(`------------------------${list_text}------------------------`)
+            await list_count.click({ timeout: 5000, noWaitAfter: true })
+            await page.waitForLoadState('domcontentloaded');
+            break;
+        } else {
+            console.log(' ')
+        }
+    }  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
