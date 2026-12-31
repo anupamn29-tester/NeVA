@@ -13,28 +13,28 @@ test.beforeEach(async ({ page }) => {
 
 test('Rajasthan LA Verification ', async ({ page }) => {
 
-    const filepath='./tests/List_of_Business.txt'
-    const pdfFilepath='./tests/List_of_Business_PDF.txt'
-    const introducedBillsFilepath='./tests/Introduced_Bills.txt'
-    const passedBillsFilepath='./tests/Passed_Bills.txt'
-    const noticeFilepath='./tests/Notice_txt.txt'
-    const paperLaidFilepath='./tests/Paper_Laid.txt'
-    if(fs.existsSync(filepath)){
+    const filepath = './tests/List_of_Business.txt'
+    const pdfFilepath = './tests/List_of_Business_PDF.txt'
+    const introducedBillsFilepath = './tests/Introduced_Bills.txt'
+    const passedBillsFilepath = './tests/Passed_Bills.txt'
+    const noticeFilepath = './tests/Notice_txt.txt'
+    const paperLaidFilepath = './tests/Paper_Laid.txt'
+    if (fs.existsSync(filepath)) {
         fs.unlinkSync(filepath);
     }
-    if(fs.existsSync(pdfFilepath)){
+    if (fs.existsSync(pdfFilepath)) {
         fs.unlinkSync(pdfFilepath);
     }
-    if(fs.existsSync(introducedBillsFilepath)){
+    if (fs.existsSync(introducedBillsFilepath)) {
         fs.unlinkSync(introducedBillsFilepath);
     }
-    if(fs.existsSync(passedBillsFilepath)){
+    if (fs.existsSync(passedBillsFilepath)) {
         fs.unlinkSync(passedBillsFilepath);
     }
-    if(fs.existsSync(noticeFilepath)){
+    if (fs.existsSync(noticeFilepath)) {
         fs.unlinkSync(noticeFilepath);
     }
-    if(fs.existsSync(paperLaidFilepath)){
+    if (fs.existsSync(paperLaidFilepath)) {
         fs.unlinkSync(paperLaidFilepath);
     }
 
@@ -64,7 +64,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
     await LOB_Business.click({ timeout: 2000, noWaitAfter: true });
     await page.waitForLoadState('domcontentloaded');
 
-/*
+
     //------------------List of Business------------------------------------------//
 
     const LOBpage = page.getByRole('link', { name: 'List of Business', exact: true });
@@ -138,12 +138,6 @@ test('Rajasthan LA Verification ', async ({ page }) => {
         const list_text = await list_count.innerText({ timeout: 5000 })
         if (i === 1) {
 
-            // console.log('Session Date:', list_text);
-            // await page.locator('#sessionDateLst')
-            //     .selectOption({ index: 1 });
-            // break;
-
-            //console.log(list_text);
             await list_count.click({ timeout: 7000, noWaitAfter: true });
             await page.waitForLoadState('domcontentloaded');
 
@@ -155,20 +149,35 @@ test('Rajasthan LA Verification ', async ({ page }) => {
 
             const rows = page.locator('#DataTables_Table_0 tbody tr');
 
+            const next = page.locator('[aria-label="Next"]');
+
             const tableData = [];
 
-            for (let i = 0; i < await rows.count(); i++) {
+            let ispresent = true
 
-                const cells = await rows.nth(i).locator('td').allTextContents();
+            while (ispresent) {
+                for (let i = 0; i < await rows.count(); i++) {
 
-                const rowObject: Record<string, string> = {};
+                    const cells = await rows.nth(i).locator('td').allTextContents();
 
-                for (let j = 0; j < headers.length; j++) {
-                    rowObject[headers[j].trim()] = cells[j]?.trim() || '';
+                    const rowObject: Record<string, string> = {};
+
+                    for (let j = 0; j < headers.length; j++) {
+                        rowObject[headers[j].trim()] = cells[j]?.trim() || '';
+                    }
+
+                    tableData.push(rowObject);
                 }
-
-                tableData.push(rowObject);
+                if (await next.isVisible() && await next.isEnabled()) {
+                    await next.click()
+                    await page.waitForTimeout(5000)
+                } else {
+                    console.log("End Page")
+                    ispresent = false
+                }
             }
+
+
             console.log(JSON.stringify(tableData, null, 2));
             fs.appendFileSync(filepath, `${JSON.stringify(tableData, null, 2)}\n`)
             break;
@@ -535,32 +544,43 @@ test('Rajasthan LA Verification ', async ({ page }) => {
 
         const table = page.locator('#tblDataListAdv');
         const rows = table.locator('tbody tr');
+        const next = page.locator('[aria-label="Next"]');
         const tableData = [];
+        let ispresent = true
 
-        for (let i = 0; i < await rows.count(); i++) {
-            const cells = rows.nth(i).locator('td');
-            const rowObject = {
-                'Sr No': (await cells.nth(0).innerText()).trim(),
-                'Notice Number': (await cells.nth(1).innerText()).trim(),
-                'House': (await cells.nth(2).innerText()).trim(),
-                'Subject': (await cells.nth(3).innerText()).trim(),
-                'Department': (await cells.nth(4).innerText()).trim(),
-                'Asked By': (await cells.nth(5).innerText()).trim(),
-                'Reply PDF': await cells.nth(6)
-                    .locator('a.btn-pdf')
-                    .getAttribute('href'),
+        while (ispresent) {
 
-                'Reply View': await cells.nth(6)
-                    .locator('a.badge')
-                    .innerText({ timeout: 5000 }),
+            for (let i = 0; i < await rows.count(); i++) {
+                const cells = rows.nth(i).locator('td');
+                const rowObject = {
+                    'Sr No': (await cells.nth(0).innerText()).trim(),
+                    'Notice Number': (await cells.nth(1).innerText()).trim(),
+                    'House': (await cells.nth(2).innerText()).trim(),
+                    'Subject': (await cells.nth(3).innerText()).trim(),
+                    'Department': (await cells.nth(4).innerText()).trim(),
+                    'Asked By': (await cells.nth(5).innerText()).trim(),
+                    'Reply PDF': await cells.nth(6)
+                        .locator('a.btn-pdf')
+                        .getAttribute('href'),
 
-                'Reply Regional': await cells.nth(7)
-                    .locator('a.badge')
-                    .innerText({ timeout: 5000 })
+                    'Reply View': await cells.nth(6)
+                        .locator('a.badge')
+                        .innerText({ timeout: 5000 }),
 
-            };
+                    'Reply Regional': await cells.nth(7)
+                        .locator('a.badge')
+                        .innerText({ timeout: 5000 })
 
-            tableData.push(rowObject);
+                };
+
+                tableData.push(rowObject);
+            }
+            if (await next.isVisible() && await next.isEnabled()) {
+                await next.click()
+                await page.waitForTimeout(3000)
+            } else {
+                ispresent = false
+            }
         }
 
         console.log(JSON.stringify(tableData, null, 2));
@@ -685,7 +705,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
         }
     }
 
-    */
+
 
     //------------------Committee Reports------------------------------------------//
 
@@ -700,7 +720,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
     await expect(Year.first()).toBeVisible({ timeout: 5000 })
     await Year.first().click({ timeout: 5000, noWaitAfter: true })
     await page.waitForLoadState('domcontentloaded');
-    
+
     const Year_list = page.locator('[role="treeitem"]')
     await page.waitForTimeout(2000)
     for (let i = 0; i < await Year_list.count(); i++) {
@@ -722,7 +742,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
     await expect(Category.first()).toBeVisible({ timeout: 5000 })
     await Category.nth(1).click({ timeout: 5000, noWaitAfter: true })
     await page.waitForLoadState('domcontentloaded');
-    
+
     const Category_list = page.locator('[role="treeitem"]')
     await page.waitForTimeout(2000)
     for (let i = 0; i < await Category_list.count(); i++) {
@@ -744,14 +764,14 @@ test('Rajasthan LA Verification ', async ({ page }) => {
     await expect(Committee_Type.first()).toBeVisible({ timeout: 5000 })
     await Committee_Type.nth(2).click({ timeout: 5000, noWaitAfter: true })
     await page.waitForLoadState('domcontentloaded');
-    
-    const Type_Committee= page.locator('[role="treeitem"]')
+
+    const Type_Committee = page.locator('[role="treeitem"]')
     console.log(await Type_Committee.allInnerTexts())
     await page.waitForTimeout(2000)
     for (let i = 0; i < await Type_Committee.count(); i++) {
         const list_count = Type_Committee.nth(i)
         const list_text = await list_count.innerText({ timeout: 5000 })
-        
+
         if (i === 1) {
             console.log(`------------------------${list_text}------------------------`)
             await list_count.click({ timeout: 5000, noWaitAfter: true })
@@ -760,11 +780,7 @@ test('Rajasthan LA Verification ', async ({ page }) => {
         } else {
             console.log(' ')
         }
-    }  
-
-
-
-
+    }
 
 
 
